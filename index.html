@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>สื่อการเรียนรู้ภาษาอังกฤษ ป.3 (English for Grade 3)</title>
-  <meta name="description" content="เว็บแอปพลิเคชันสื่อการเรียนการสอนภาษาอังกฤษ ชั้นประถมศึกษาปีที่ 3 ครอบคลุมคำศัพท์ โฟนิกส์ มินิเกมส์ บทสนทนา และแบบทดสอบวัดระดับ">
+  <meta name="description" content="เว็บแอปพลิเคชันสื่อการเรียนการสอนภาษาอังกฤษ ชั้นประถมศึกษาปีที่ 3 ครอบคลุมคำศัพท์ โฟนิกส์ มินิเกมส์ บทสนทนา และแบบทดสอบวัดระดับ พร้อมส่งคะแนนเข้า Google Sheets">
   <style>
 /* 
    Style Sheet for Grade 3 English Learning Web App (สื่อการเรียนรู้ภาษาอังกฤษ ป.3)
@@ -1701,6 +1701,261 @@ body {
   animation: bounce 1.5s infinite;
 }
 
+/* =========================================
+   GOOGLE SHEETS & TEACHER SETTINGS STYLES
+========================================= */
+.student-profile-form {
+  background: #F8FAFC;
+  border: 2px solid #E0E7FF;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 18px 0 12px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label,
+.form-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #334155;
+  display: block;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.98rem;
+  background: #FFFFFF;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+}
+
+.sheet-connection-pill {
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  margin-top: 8px;
+}
+
+.sheet-connection-pill.connected {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.sheet-connection-pill.not-connected {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}
+
+.sheet-submit-box {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  background: #F1F5F9;
+  color: #334155;
+  border: 1.5px solid #CBD5E1;
+}
+
+.sheet-submit-box.status-sending {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border-color: #BFDBFE;
+}
+
+.sheet-submit-box.status-sent {
+  background: #ECFDF5;
+  color: #065F46;
+  border-color: #6EE7B7;
+}
+
+.sheet-submit-box.status-error {
+  background: #FEF2F2;
+  color: #991B1B;
+  border-color: #FCA5A5;
+}
+
+.btn-link-inline {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-family: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+/* Teacher Modal */
+.teacher-modal-card {
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.teacher-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #F1F5F9;
+  margin-bottom: 16px;
+}
+
+.teacher-modal-header h2 {
+  font-size: 1.35rem;
+  color: #1E1B4B;
+}
+
+.btn-close-modal {
+  background: #F1F5F9;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  font-size: 1rem;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.btn-close-modal:hover {
+  background: #E2E8F0;
+}
+
+.teacher-section {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.teacher-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.copy-row {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .copy-row {
+    flex-direction: column;
+  }
+}
+
+.sheet-status-msg {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+}
+
+.sheet-status-msg.status-info {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.sheet-status-msg.status-success {
+  background: #ECFDF5;
+  color: #065F46;
+}
+
+.sheet-status-msg.status-error {
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.teacher-guide-details {
+  background: #FFFFFF;
+  border: 1.5px solid #E0E7FF;
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
+
+.teacher-guide-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #4338CA;
+  font-size: 0.98rem;
+}
+
+.teacher-guide-steps {
+  margin: 12px 0 12px 20px;
+  font-size: 0.9rem;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.script-code-box {
+  background: #0F172A;
+  color: #E2E8F0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.script-code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1E293B;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.script-code-box pre {
+  padding: 12px;
+  overflow-x: auto;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  max-height: 220px;
+}
+
+.text-xs { font-size: 0.8rem; }
+.text-sm { font-size: 0.88rem; }
+.text-muted { color: var(--text-muted); }
+
 </style>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌟</text></svg>">
 </head>
@@ -1728,6 +1983,9 @@ body {
           </button>
           <button class="btn btn-sm btn-outline" id="btn-toggle-mute" title="เปิด/ปิดเสียงเอฟเฟกต์">
             🔊 เปิดเสียง
+          </button>
+          <button class="btn btn-sm btn-warning" id="btn-teacher-settings" title="ตั้งค่าเชื่อมต่อ Google Sheets สำหรับคุณครู">
+            👩‍🏫 สำหรับครู
           </button>
         </div>
       </div>
@@ -1865,7 +2123,7 @@ body {
     <section class="view-section" id="view-quiz">
       <div class="section-hero">
         <h2>แบบทดสอบวัดความรู้ ป.3</h2>
-        <p>ทดสอบทักษะภาษาอังกฤษตามหลักสูตรแกนกลาง พร้อมระบบเฉลยทันที</p>
+        <p>ทดสอบทักษะภาษาอังกฤษตามหลักสูตรแกนกลาง พร้อมระบบเฉลยทันทีและส่งคะแนนเข้า Google Sheets</p>
       </div>
 
       <div id="quiz-launcher-box">
@@ -1899,8 +2157,14 @@ body {
     </div>
   </div>
 
+  <div class="modal-overlay hidden" id="teacher-modal">
+    <div class="modal-card teacher-modal-card" id="teacher-modal-body">
+      <!-- Teacher Google Sheets Settings injected dynamically -->
+    </div>
+  </div>
+
   <!-- SCRIPTS -->
-  <script>
+<script>
 // Data for Grade 3 English Learning Web App (สื่อการเรียนรู้ภาษาอังกฤษ ป.3)
 // Conforming to Thailand Basic Education Core Curriculum (หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน)
 
@@ -3375,6 +3639,320 @@ class AudioManager {
 // Global Audio Instance
 window.audioMgr = new AudioManager();
 
+// Google Sheets Score Submission Manager for Grade 3 English Web App
+// Supports automatic URL-param configuration (?sheet=...) and localStorage persistence
+
+class SheetsManager {
+  constructor() {
+    // ครูสามารถใส่ URL ของ Google Apps Script ถาวรตรงนี้ได้ (หรือตั้งค่าผ่านปุ่ม "สำหรับครู" บนหน้าเว็บ)
+    this.DEFAULT_SHEET_URL = "";
+    this.STORAGE_KEY = "eng3_google_sheet_url";
+    this.initFromUrlParam();
+  }
+
+  // อ่านลิงก์ที่ครูแชร์มาผ่าน ?sheet=... หรือ ?s=... แล้วบันทึกอัตโนมัติ
+  initFromUrlParam() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      let sheetParam = params.get("sheet");
+      const encodedParam = params.get("s");
+
+      if (!sheetParam && encodedParam) {
+        try {
+          sheetParam = atob(encodedParam);
+        } catch (e) {
+          console.warn("Invalid base64 sheet parameter", e);
+        }
+      }
+
+      if (sheetParam && sheetParam.startsWith("https://script.google.com/")) {
+        localStorage.setItem(this.STORAGE_KEY, sheetParam.trim());
+      }
+    } catch (e) {
+      console.warn("Unable to read URL parameters:", e);
+    }
+  }
+
+  getSheetUrl() {
+    const saved = localStorage.getItem(this.STORAGE_KEY);
+    if (saved && saved.trim() !== "") return saved.trim();
+    return this.DEFAULT_SHEET_URL.trim();
+  }
+
+  setSheetUrl(url) {
+    const cleaned = (url || "").trim();
+    if (cleaned === "") {
+      localStorage.removeItem(this.STORAGE_KEY);
+    } else {
+      localStorage.setItem(this.STORAGE_KEY, cleaned);
+    }
+  }
+
+  isConfigured() {
+    const url = this.getSheetUrl();
+    return url.startsWith("https://script.google.com/");
+  }
+
+  getShareableLink() {
+    const url = this.getSheetUrl();
+    if (!url) return "";
+    const baseUrl = window.location.origin + window.location.pathname;
+    return `${baseUrl}?sheet=${encodeURIComponent(url)}`;
+  }
+
+  async submitScore(payload) {
+    const url = this.getSheetUrl();
+    if (!url || !url.startsWith("https://script.google.com/")) {
+      return { ok: false, reason: "not_configured" };
+    }
+
+    try {
+      // ใช้ mode: 'no-cors' และ text/plain เพื่อส่งข้อมูลเข้า Google Apps Script จาก GitHub Pages ได้โดยไม่ติด CORS
+      await fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      });
+      return { ok: true };
+    } catch (err) {
+      console.error("Failed to submit score to Google Sheets:", err);
+      return { ok: false, reason: "network_error", error: err };
+    }
+  }
+
+  getAppsScriptCode() {
+    return `function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        'วัน-เวลาที่ส่ง', 'ชื่อ-นามสกุล', 'ห้องเรียน', 'เลขที่',
+        'หมวดข้อสอบ', 'คะแนนที่ได้', 'คะแนนเต็ม', 'ร้อยละ (%)',
+        'ระดับผลการประเมิน', 'ดาวสะสมรวม'
+      ]);
+      var headerRange = sheet.getRange(1, 1, 1, 10);
+      headerRange.setFontWeight('bold');
+      headerRange.setBackground('#4F46E5');
+      headerRange.setFontColor('#FFFFFF');
+      sheet.setFrozenRows(1);
+    }
+    var data = JSON.parse(e.postData ? e.postData.contents : '{}');
+    var timestamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'dd/MM/yyyy HH:mm:ss');
+    sheet.appendRow([
+      timestamp,
+      data.studentName || '-',
+      data.classroom || '-',
+      data.studentNumber || '-',
+      data.unitName || 'รวมทุกหมวด',
+      data.score !== undefined ? data.score : 0,
+      data.totalScore !== undefined ? data.totalScore : 100,
+      data.percentage !== undefined ? data.percentage : 0,
+      data.level || '-',
+      data.stars !== undefined ? data.stars : 0
+    ]);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'success' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'ready', app: 'English Grade 3' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+  }
+
+  openTeacherModal() {
+    const modal = document.getElementById("teacher-modal");
+    const body = document.getElementById("teacher-modal-body");
+    if (!modal || !body) return;
+
+    const currentUrl = this.getSheetUrl();
+    const shareLink = this.getShareableLink();
+
+    body.innerHTML = `
+      <div class="teacher-modal-header">
+        <div>
+          <h2>👩‍🏫 ตั้งค่าส่งคะแนนเข้า Google Sheets</h2>
+          <p class="text-sm text-muted">เชื่อมต่อครั้งเดียว รับคะแนนนักเรียน ป.3 ทุกคนอัตโนมัติ</p>
+        </div>
+        <button class="btn-close-modal" id="btn-close-teacher-modal" title="ปิด">✖</button>
+      </div>
+
+      <div class="teacher-section">
+        <label class="form-label" for="input-sheet-url">
+          🔗 ลิงก์ Google Apps Script Web App URL (ลงท้ายด้วย <code>/exec</code>)
+        </label>
+        <input
+          type="url"
+          id="input-sheet-url"
+          class="form-input"
+          placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+          value="${currentUrl}"
+        />
+        <div class="teacher-btn-row mt-2">
+          <button class="btn btn-primary btn-sm" id="btn-save-sheet-url">💾 บันทึกการเชื่อมต่อ</button>
+          <button class="btn btn-success btn-sm" id="btn-test-sheet-url">🧪 ทดสอบส่งคะแนน</button>
+          ${currentUrl ? '<button class="btn btn-outline btn-sm" id="btn-clear-sheet-url">🗑️ ล้างค่า</button>' : ''}
+        </div>
+        <div id="sheet-test-status" class="sheet-status-msg hidden mt-2"></div>
+      </div>
+
+      <div class="teacher-section share-link-box ${currentUrl ? '' : 'hidden'}" id="share-link-section">
+        <label class="form-label">📲 ลิงก์สำหรับแชร์ให้นักเรียน (เชื่อมต่อ Google Sheets อัตโนมัติ)</label>
+        <p class="text-xs text-muted">ส่งลิงก์นี้ให้เด็กทาง LINE หรือ Google Classroom นักเรียนไม่ต้องตั้งค่าอะไรเลย คะแนนจะวิ่งเข้าชีตครูทันที!</p>
+        <div class="copy-row mt-2">
+          <input type="text" id="input-share-link" class="form-input" readonly value="${shareLink}" />
+          <button class="btn btn-primary btn-sm" id="btn-copy-share-link">📋 คัดลอกลิงก์</button>
+        </div>
+      </div>
+
+      <details class="teacher-guide-details mt-3">
+        <summary>📖 วิธีสร้าง Google Sheets และคัดลอกโค้ด Apps Script (ใช้เวลา 2 นาที)</summary>
+        <ol class="teacher-guide-steps">
+          <li>สร้างไฟล์ Google Sheets ใหม่ที่ <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a></li>
+          <li>คลิกเมนู <strong>ส่วนขยาย (Extensions)</strong> &gt; <strong>Apps Script</strong></li>
+          <li>ลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดด้านล่างลงไป จากนั้นกดบันทึก (Ctrl+S)</li>
+          <li>กดปุ่ม <strong>ทำให้ใช้งานได้ (Deploy)</strong> &gt; <strong>การทำให้ใช้งานได้รายการใหม่ (New deployment)</strong></li>
+          <li>เลือกประเภทเป็น <strong>เว็บแอป (Web app)</strong> &rarr; ตั้งค่าผู้เข้าถึงเป็น <strong>ทุกคน (Anyone)</strong> แล้วกด Deploy</li>
+          <li>คัดลอก <strong>URL ของเว็บแอป</strong> (ลงท้ายด้วย <code>/exec</code>) มาวางในช่องด้านบนแล้วกดบันทึก</li>
+        </ol>
+        <div class="script-code-box">
+          <div class="script-code-header">
+            <span>โค้ด Google Apps Script</span>
+            <button class="btn btn-outline btn-sm" id="btn-copy-apps-script">📋 คัดลอกโค้ด</button>
+          </div>
+          <pre id="apps-script-preview"><code></code></pre>
+        </div>
+      </details>
+    `;
+
+    // ใส่โค้ดอย่างปลอดภัยด้วย textContent
+    const codeEl = body.querySelector("#apps-script-preview code");
+    if (codeEl) {
+      codeEl.textContent = this.getAppsScriptCode();
+    }
+
+    // Bind events
+    document.getElementById("btn-close-teacher-modal").addEventListener("click", () => {
+      modal.classList.add("hidden");
+    });
+
+    const showStatus = (msg, type = "info") => {
+      const el = document.getElementById("sheet-test-status");
+      if (!el) return;
+      el.className = `sheet-status-msg status-${type} mt-2`;
+      el.innerHTML = msg;
+      el.classList.remove("hidden");
+    };
+
+    document.getElementById("btn-save-sheet-url").addEventListener("click", () => {
+      const val = document.getElementById("input-sheet-url").value.trim();
+      if (val && !val.startsWith("https://script.google.com/")) {
+        showStatus("⚠️ กรุณาวาง URL ที่ขึ้นต้นด้วย <code>https://script.google.com/</code>", "error");
+        return;
+      }
+      this.setSheetUrl(val);
+      window.audioMgr.playCorrect();
+      showStatus("✅ บันทึกลิงก์ Google Sheets เรียบร้อยแล้ว!", "success");
+
+      const shareSection = document.getElementById("share-link-section");
+      const shareInput = document.getElementById("input-share-link");
+      if (val && shareSection && shareInput) {
+        shareInput.value = this.getShareableLink();
+        shareSection.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btn-test-sheet-url").addEventListener("click", async () => {
+      const val = document.getElementById("input-sheet-url").value.trim();
+      if (!val || !val.startsWith("https://script.google.com/")) {
+        showStatus("⚠️ กรุณาวางลิงก์ Google Apps Script URL ก่อนทดสอบ", "error");
+        return;
+      }
+      this.setSheetUrl(val);
+      showStatus("⏳ กำลังส่งข้อมูลทดสอบไปยัง Google Sheets...", "info");
+
+      const res = await this.submitScore({
+        studentName: "ทดสอบระบบ (Test Student)",
+        classroom: "ป.3/1",
+        studentNumber: "0",
+        unitName: "ทดสอบการเชื่อมต่อ",
+        score: 100,
+        totalScore: 100,
+        percentage: 100,
+        level: "ยอดเยี่ยมมาก! (Excellent)",
+        stars: window.appState ? window.appState.stars : 0
+      });
+
+      if (res.ok) {
+        window.audioMgr.playCorrect();
+        showStatus("✅ ส่งข้อมูลทดสอบสำเร็จ! ลองเปิดดูที่ไฟล์ Google Sheets ของคุณครูได้เลยครับ", "success");
+        const shareSection = document.getElementById("share-link-section");
+        const shareInput = document.getElementById("input-share-link");
+        if (shareSection && shareInput) {
+          shareInput.value = this.getShareableLink();
+          shareSection.classList.remove("hidden");
+        }
+      } else {
+        window.audioMgr.playWrong();
+        showStatus("❌ ไม่สามารถส่งข้อมูลได้ กรุณาตรวจสอบอินเทอร์เน็ตและ URL อีกครั้ง", "error");
+      }
+    });
+
+    const clearBtn = document.getElementById("btn-clear-sheet-url");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        this.setSheetUrl("");
+        this.openTeacherModal();
+      });
+    }
+
+    const copyShareBtn = document.getElementById("btn-copy-share-link");
+    if (copyShareBtn) {
+      copyShareBtn.addEventListener("click", async () => {
+        const input = document.getElementById("input-share-link");
+        if (!input) return;
+        try {
+          await navigator.clipboard.writeText(input.value);
+          copyShareBtn.textContent = "✅ คัดลอกแล้ว!";
+          setTimeout(() => { copyShareBtn.textContent = "📋 คัดลอกลิงก์"; }, 2000);
+        } catch (e) {
+          input.select();
+          document.execCommand("copy");
+          copyShareBtn.textContent = "✅ คัดลอกแล้ว!";
+          setTimeout(() => { copyShareBtn.textContent = "📋 คัดลอกลิงก์"; }, 2000);
+        }
+      });
+    }
+
+    const copyScriptBtn = document.getElementById("btn-copy-apps-script");
+    if (copyScriptBtn) {
+      copyScriptBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(this.getAppsScriptCode());
+          copyScriptBtn.textContent = "✅ คัดลอกโค้ดแล้ว!";
+          setTimeout(() => { copyScriptBtn.textContent = "📋 คัดลอกโค้ด"; }, 2000);
+        } catch (e) {
+          alert("คัดลอกอัตโนมัติไม่สำเร็จ กรุณาลากคลุมโค้ดแล้วกด Ctrl+C");
+        }
+      });
+    }
+
+    modal.classList.remove("hidden");
+  }
+}
+
+window.sheetsMgr = new SheetsManager();
+
 // Mini-Games Engine for Grade 3 English App
 // Includes: Memory Match, Spelling Train, Speed Listening, and Sentence Builder
 
@@ -4257,6 +4835,15 @@ class QuizManager {
       window.appState.addStars(3);
     }
 
+    const unitObj = APP_DATA.units.find(u => u.id === this.selectedUnit);
+    const unitName = unitObj ? unitObj.name : 'รวมทุกหมวด';
+    const profile = window.appState.getStudentProfile ? window.appState.getStudentProfile() : {
+      studentName: window.appState.getStudentName() || '',
+      classroom: '',
+      studentNumber: ''
+    };
+    const isSheetReady = window.sheetsMgr && window.sheetsMgr.isConfigured();
+
     container.innerHTML = `
       <div class="quiz-results-card">
         <div class="result-badge-icon animate-bounce">${percentage >= 80 ? '🥇' : (percentage >= 50 ? '🥈' : '🥉')}</div>
@@ -4272,11 +4859,17 @@ class QuizManager {
 
         <p class="result-comment">${evaluation.msg}</p>
 
+        <div class="sheet-submit-box" id="quiz-sheet-status">
+          ${isSheetReady
+            ? '⏳ กำลังส่งคะแนนเข้า Google Sheets ของคุณครู...'
+            : '📊 ยังไม่ได้เชื่อมต่อ Google Sheets <button class="btn-link-inline" id="btn-open-sheet-setup">ตั้งค่าสำหรับคุณครู</button>'}
+        </div>
+
         <div class="certificate-entry-box">
           <h4>🎓 พิมพ์เกียรติบัตรรับรองความสามารถ</h4>
           <p class="text-sm">กรอกชื่อเพื่อพิมพ์หรือบันทึกเกียรติบัตรภาษาอังกฤษ ป.3 สุดเท่!</p>
           <div class="cert-input-row">
-            <input type="text" id="cert-student-name" class="cert-input" placeholder="พิมพ์ชื่อ-นามสกุล นักเรียน เช่น ด.ช.รักเรียน เก่งภาษา" value="${window.appState.getStudentName() || ''}" />
+            <input type="text" id="cert-student-name" class="cert-input" placeholder="พิมพ์ชื่อ-นามสกุล นักเรียน เช่น ด.ช.รักเรียน เก่งภาษา" value="${profile.studentName || ''}" />
             <button class="btn btn-success" id="btn-create-cert">
               🖨️ ออกเกียรติบัตร
             </button>
@@ -4293,6 +4886,49 @@ class QuizManager {
         </div>
       </div>
     `;
+
+    const setupBtn = document.getElementById('btn-open-sheet-setup');
+    if (setupBtn) {
+      setupBtn.addEventListener('click', () => {
+        if (window.sheetsMgr) window.sheetsMgr.openTeacherModal();
+      });
+    }
+
+    // ส่งคะแนนเข้า Google Sheets อัตโนมัติเมื่อทำแบบทดสอบเสร็จ
+    if (isSheetReady) {
+      const payload = {
+        studentName: profile.studentName || 'ไม่ระบุชื่อ',
+        classroom: profile.classroom || '-',
+        studentNumber: profile.studentNumber || '-',
+        unitName: unitName,
+        score: this.score,
+        totalScore: totalPossible,
+        percentage: percentage,
+        level: evaluation.level,
+        stars: window.appState.stars || 0
+      };
+
+      const sendToSheet = async () => {
+        const statusEl = document.getElementById('quiz-sheet-status');
+        if (statusEl) {
+          statusEl.className = 'sheet-submit-box status-sending';
+          statusEl.innerHTML = '⏳ กำลังส่งคะแนนเข้า Google Sheets ของคุณครู...';
+        }
+        const res = await window.sheetsMgr.submitScore(payload);
+        if (!statusEl) return;
+        if (res.ok) {
+          statusEl.className = 'sheet-submit-box status-sent';
+          statusEl.innerHTML = `✅ ส่งคะแนนของ <strong>${payload.studentName}</strong> (${payload.classroom} เลขที่ ${payload.studentNumber}) เข้า Google Sheets ของคุณครูเรียบร้อยแล้ว!`;
+        } else {
+          statusEl.className = 'sheet-submit-box status-error';
+          statusEl.innerHTML = `❌ ส่งคะแนนไม่สำเร็จ (ตรวจสอบอินเทอร์เน็ต) <button class="btn btn-sm btn-outline" id="btn-retry-sheet">🔄 ลองส่งอีกครั้ง</button>`;
+          const retryBtn = document.getElementById('btn-retry-sheet');
+          if (retryBtn) retryBtn.addEventListener('click', sendToSheet);
+        }
+      };
+
+      sendToSheet();
+    }
 
     document.getElementById('btn-create-cert').addEventListener('click', () => {
       const name = document.getElementById('cert-student-name').value.trim();
@@ -4388,6 +5024,8 @@ class AppState {
     this.searchQuery = '';
     this.stars = parseInt(localStorage.getItem('eng3_stars') || '0', 10);
     this.studentName = localStorage.getItem('eng3_student_name') || '';
+    this.classroom = localStorage.getItem('eng3_student_class') || '';
+    this.studentNumber = localStorage.getItem('eng3_student_number') || '';
     this.favorites = JSON.parse(localStorage.getItem('eng3_favorites') || '[]');
     this.slowAudio = false;
 
@@ -4407,6 +5045,24 @@ class AppState {
   setStudentName(name) {
     this.studentName = name;
     localStorage.setItem('eng3_student_name', name);
+    this.updateStatsDisplay();
+  }
+
+  getStudentProfile() {
+    return {
+      studentName: this.studentName,
+      classroom: this.classroom,
+      studentNumber: this.studentNumber
+    };
+  }
+
+  setStudentProfile(name, classroom, number) {
+    this.studentName = (name || '').trim();
+    this.classroom = (classroom || '').trim();
+    this.studentNumber = (number || '').trim();
+    localStorage.setItem('eng3_student_name', this.studentName);
+    localStorage.setItem('eng3_student_class', this.classroom);
+    localStorage.setItem('eng3_student_number', this.studentNumber);
     this.updateStatsDisplay();
   }
 
@@ -4719,19 +5375,49 @@ class AppState {
     const container = document.getElementById('quiz-container');
     if (!launcher || !container) return;
 
+    launcher.classList.remove('hidden');
+    container.classList.add('hidden');
+
+    const sheetConnected = window.sheetsMgr && window.sheetsMgr.isConfigured();
+
     launcher.innerHTML = `
       <div class="quiz-intro-card">
         <div class="quiz-intro-icon">📝✨</div>
         <h2>แบบทดสอบภาษาอังกฤษ ป.3</h2>
         <p>ทดสอบทักษะคำศัพท์ การฟัง และการใช้ประโยคภาษาอังกฤษ 10 ข้อ</p>
+
+        <div class="student-profile-form">
+          <div class="form-group">
+            <label for="quiz-student-name">👤 ชื่อ-นามสกุล นักเรียน</label>
+            <input type="text" id="quiz-student-name" class="form-input" placeholder="เช่น ด.ช.รักเรียน เก่งภาษา" value="${this.studentName || ''}">
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="quiz-student-class">🏫 ห้องเรียน</label>
+              <input type="text" id="quiz-student-class" class="form-input" placeholder="เช่น ป.3/1" value="${this.classroom || ''}">
+            </div>
+            <div class="form-group">
+              <label for="quiz-student-number">🔢 เลขที่</label>
+              <input type="text" id="quiz-student-number" class="form-input" placeholder="เช่น 12" value="${this.studentNumber || ''}">
+            </div>
+          </div>
+        </div>
+
         <div class="quiz-unit-select-row">
-          <label>เลือกหมวดข้อสอบ:</label>
+          <label>📚 เลือกหมวดข้อสอบ:</label>
           <select id="select-quiz-category" class="custom-select">
             ${APP_DATA.units.map(u => `
               <option value="${u.id}">${u.icon} ${u.name}</option>
             `).join('')}
           </select>
         </div>
+
+        <div class="sheet-connection-pill ${sheetConnected ? 'connected' : 'not-connected'}">
+          ${sheetConnected
+            ? '📊 เชื่อมต่อ Google Sheets แล้ว — ส่งคะแนนให้คุณครูอัตโนมัติเมื่อทำเสร็จ'
+            : 'ℹ️ ยังไม่ได้เชื่อมต่อ Google Sheets (คุณครูกดปุ่ม "👩‍🏫 สำหรับครู" ด้านบนเพื่อตั้งค่า)'}
+        </div>
+
         <button class="btn btn-primary btn-lg mt-3" id="btn-start-quiz-now">
           🚀 เริ่มทำแบบทดสอบ (Start Quiz)
         </button>
@@ -4739,6 +5425,17 @@ class AppState {
     `;
 
     document.getElementById('btn-start-quiz-now').addEventListener('click', () => {
+      const nameInput = document.getElementById('quiz-student-name').value.trim();
+      const classInput = document.getElementById('quiz-student-class').value.trim();
+      const numInput = document.getElementById('quiz-student-number').value.trim();
+
+      if (sheetConnected && !nameInput) {
+        alert('กรุณากรอกชื่อ-นามสกุลนักเรียนก่อนเริ่มทำแบบทดสอบ เพื่อให้ระบบส่งคะแนนให้คุณครูได้ถูกต้องครับ/ค่ะ');
+        document.getElementById('quiz-student-name').focus();
+        return;
+      }
+
+      this.setStudentProfile(nameInput, classInput, numInput);
       window.audioMgr.playClick();
       const unit = document.getElementById('select-quiz-category').value;
       launcher.classList.add('hidden');
@@ -4846,6 +5543,17 @@ class AppState {
     if (mascot) {
       mascot.addEventListener('click', () => {
         window.audioMgr.speak("Hello! Let's learn English together!");
+      });
+    }
+
+    // Teacher Settings Button (Google Sheets)
+    const teacherBtn = document.getElementById('btn-teacher-settings');
+    if (teacherBtn) {
+      teacherBtn.addEventListener('click', () => {
+        window.audioMgr.playClick();
+        if (window.sheetsMgr) {
+          window.sheetsMgr.openTeacherModal();
+        }
       });
     }
   }
